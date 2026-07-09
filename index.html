@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Топор и молот — Премиальная инженерия сибирских бань</title>
+  <meta name="description" content="Проектирование и сборка энергоэффективных бань из сибирского кедра и лиственницы в Красноярске. Качество сборки с допуском до 1.5 мм.">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
+          },
+          colors: {
+            premium: {
+              black: '#09090b',
+              dark: '#171717',
+              gray: '#262626',
+              lightGray: '#f5f5f7',
+              accent: '#d97706', // Благородный янтарный оттенок огня
+              accentDim: '#b45309'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Плавные переходы в стиле интерфейсов Apple */
+    .transition-apple {
+      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .blur-glass {
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+    /* Скрываем стандартный скроллбар для эстетики */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #09090b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #262626;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #d97706;
+    }
+  </style>
+</head>
+<body class="bg-premium-black text-[#f5f5f7] font-sans antialiased selection:bg-premium-accent selection:text-premium-black">
+
+  <!-- ================= NAV BAR ================= -->
+  <header class="sticky top-0 z-50 bg-premium-black/80 blur-glass border-b border-neutral-800/40 transition-apple">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        
+        <!-- Logo -->
+        <a href="#" class="flex items-center space-x-3 group">
+          <span class="text-premium-accent">
+            <svg class="w-6 h-6 transition-transform duration-500 group-hover:rotate-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M14 12a2 2 0 11-4 0 2 2 0 014 0z" />
+            </svg>
+          </span>
+          <div class="leading-none">
+            <span class="block text-lg font-medium tracking-widest uppercase">ТОПОР И МОЛОТ</span>
+            <span class="block text-[9px] text-neutral-500 tracking-wider uppercase mt-1">Инженерия деревянных конструкций</span>
+          </div>
+        </a>
+
+        <!-- Navigation -->
+        <nav class="hidden md:flex space-x-10 text-xs font-semibold tracking-widest uppercase">
+          <a href="#about" class="text-neutral-400 hover:text-white transition-apple">О материалах</a>
+          <a href="#projects" class="text-neutral-400 hover:text-white transition-apple">Линейка бань</a>
+          <a href="#details" class="text-neutral-400 hover:text-white transition-apple">Технологии</a>
+          <a href="#calculator" class="text-neutral-400 hover:text-white transition-apple">Расчет цены</a>
+        </nav>
+
+        <!-- Phone & CTA -->
+        <div class="hidden lg:flex items-center space-x-6">
+          <a href="tel:+73912000000" class="text-sm font-medium tracking-tight text-neutral-300 hover:text-white transition-apple">+7 (391) 200-00-00</a>
+          <button onclick="openModal('callback-modal')" class="bg-white text-premium-black hover:bg-neutral-200 px-5 py-2.5 text-xs font-bold rounded-full transition-apple uppercase tracking-wider">
+            Консультация
+          </button>
+        </div>
+
+        <!-- Mobile Menu Trigger -->
+        <div class="md:hidden">
+          <button id="mobile-menu-btn" class="text-neutral-300 hover:text-white focus:outline-none">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path id="menu-icon-open" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16" />
+              <path id="menu-icon-close" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Overlay -->
+    <div id="mobile-menu" class="hidden md:hidden bg-premium-black/95 border-b border-neutral-900 px-6 py-8 space-y-4">
+      <a href="#about" class="block text-neutral-300 hover:text-white text-sm py-2 border-b border-neutral-900">О материалах</a>
+      <a href="#projects" class="block text-neutral-300 hover:text-white text-sm py-2 border-b border-neutral-900">Линейка бань</a>
+      <a href="#details" class="block text-neutral-300 hover:text-white text-sm py-2 border-b border-neutral-900">Технологии</a>
+      <a href="#calculator" class="block text-neutral-300 hover:text-white text-sm py-2 border-b border-neutral-900">Расчет цены</a>
+      <div class="pt-6">
+        <a href="tel:+73912000000" class="block text-base font-semibold text-white mb-4">+7 (391) 200-00-00</a>
+        <button onclick="openModal('callback-modal')" class="w-full bg-white text-premium-black py-4 rounded-full text-xs font-bold uppercase tracking-wider transition-apple">
+          Консультация
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= HERO SECTION (CINEMATIC) ================= -->
+  <section class="relative min-h-[90vh] flex items-center justify-center bg-premium-black overflow-hidden py-16">
+    <!-- Фоновое изображение премиального качества с сильным затемнением -->
+    <div class="absolute inset-0 z-0 opacity-40">
+      <img src="https://images.unsplash.com/photo-1546548970-71785318a17b?auto=format&fit=crop&w=1920&q=80" alt="Экстерьер деревянной бани" class="w-full h-full object-cover">
+      <div class="absolute inset-0 bg-gradient-to-t from-premium-black via-transparent to-premium-black"></div>
+    </div>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-6 text-center">
+      <span class="inline-block border border-neutral-800 text-neutral-400 text-[10px] font-semibold tracking-widest uppercase px-4 py-1.5 rounded-full mb-8">
+        Красноярск &middot; Проектирование &middot; Строительство
+      </span>
+      <h1 class="text-4xl sm:text-6xl lg:text-7xl font-light tracking-tight leading-tight text-white max-w-5xl mx-auto">
+        Инженерия деревянного пара. <br class="hidden sm:inline">Без компромиссов.
+      </h1>
+      <p class="mt-8 text-neutral-400 text-base sm:text-xl max-w-2xl mx-auto font-light leading-relaxed">
+        Проектируем и возводим энергоэффективные деревянные бани с допуском соединений до 1.5 мм. Сплав сибирских традиций и современного лаконичного дизайна.
+      </p>
+
+      <!-- CTA Buttons -->
+      <div class="mt-12 flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-6">
+        <a href="#calculator" class="bg-premium-accent hover:bg-premium-accentDim text-white px-8 py-4 rounded-full text-xs font-bold uppercase tracking-widest transition-apple shadow-lg shadow-amber-950/20">
+          Сконфигурировать баню
+        </a>
+        <a href="#projects" class="text-white hover:text-neutral-300 px-8 py-4 text-xs font-bold uppercase tracking-widest transition-apple flex items-center space-x-2">
+          <span>Смотреть линейку</span>
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PHILOSOPHY / MATERIALS ================= -->
+  <section id="about" class="py-24 sm:py-32 bg-neutral-900/30 border-y border-neutral-900">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+        
+        <!-- Left: Text -->
+        <div>
+          <span class="text-premium-accent text-[11px] font-bold tracking-widest uppercase block mb-3">Технологическое превосходство</span>
+          <h2 class="text-3xl sm:text-4xl font-light tracking-tight text-white leading-tight">
+            Почему мы выбираем сибирский лес камерной сушки
+          </h2>
+          <p class="mt-6 text-neutral-400 text-sm sm:text-base leading-relaxed font-light">
+            Для строительства бань в условиях сибирских перепадов температур (от -40 °C до +35 °C) мы заготовляем древесину исключительно в зимний период в северных районах края. Высокая плотность годовых колец северного леса — залог его долговечности.
+          </p>
+
+          <div class="mt-10 space-y-8">
+            <!-- Item 1 -->
+            <div class="flex items-start space-x-4">
+              <span class="text-premium-accent mt-1 flex-shrink-0">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" /></svg>
+              </span>
+              <div>
+                <h4 class="text-white text-base font-semibold">Камерная сушка до 12-14% влажности</h4>
+                <p class="text-neutral-400 text-xs mt-1 leading-relaxed font-light">
+                  Мы сушим брус в автоматических конвекционных камерах. Это исключает появление глубоких трещин при усадке и минимизирует линейную деформацию строения до рекордных 1.5%.
+                </p>
+              </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="flex items-start space-x-4">
+              <span class="text-premium-accent mt-1 flex-shrink-0">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" /></svg>
+              </span>
+              <div>
+                <h4 class="text-white text-base font-semibold">Термохимические свойства кедра</h4>
+                <p class="text-neutral-400 text-xs mt-1 leading-relaxed font-light">
+                  Кедровая древесина обладает низким коэффициентом теплопроводности и выделяет фитонциды при нагревании, создавая в парилке естественный антисептический и расслабляющий микроклимат.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Modern architectural image of wood joints/materials -->
+        <div class="relative">
+          <div class="aspect-square rounded-3xl overflow-hidden bg-neutral-900 border border-neutral-800">
+            <img src="https://images.unsplash.com/photo-1604014237800-1c9102c219da?auto=format&fit=crop&w=1000&q=80" alt="Премиальная текстура дерева и стыки бруса" class="w-full h-full object-cover grayscale opacity-90 hover:grayscale-0 transition-apple">
+          </div>
+          <!-- Float panel -->
+          <div class="absolute -bottom-8 -left-8 bg-neutral-950/90 blur-glass border border-neutral-800 p-6 rounded-2xl max-w-xs hidden sm:block">
+            <span class="text-[10px] text-premium-accent font-bold uppercase tracking-widest">Проверено дефектоскопом</span>
+            <p class="text-xs text-neutral-400 mt-2 font-light leading-relaxed">
+              Каждое бревно проходит ультразвуковое сканирование на наличие внутренних пустот и скрытых дефектов древесины перед отправкой на стройплощадку.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CATALOG/PROJECTS (APPLE CARD DESIGN) ================= -->
+  <section id="projects" class="py-24 sm:py-32 bg-premium-black">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16">
+      
+      <!-- Top Title Block -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 sm:mb-24">
+        <div>
+          <span class="text-premium-accent text-[11px] font-bold tracking-widest uppercase block mb-3">Модельный ряд</span>
+          <h2 class="text-3xl sm:text-5xl font-light tracking-tight text-white font-serif">Готовые архитектурные формы</h2>
+        </div>
+        <p class="text-neutral-400 text-sm max-w-sm mt-4 md:mt-0 font-light leading-relaxed">
+          Прогрессивная архитектура, вдохновленная скандинавским минимализмом и сибирской основательностью. Разработано инженерами.
+        </p>
+      </div>
+
+      <!-- Cards Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <!-- Project 1: Model S -->
+        <div class="group bg-neutral-900/40 border border-neutral-800/60 rounded-3xl overflow-hidden flex flex-col justify-between transition-apple hover:border-neutral-700/80 hover:bg-neutral-900">
+          <div>
+            <div class="aspect-[4/3] overflow-hidden bg-neutral-950 relative">
+              <img src="https://images.unsplash.com/photo-1549692520-acc6669e2f0c?auto=format&fit=crop&w=800&q=80" alt="Баня Модель S" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+              <span class="absolute top-6 left-6 bg-premium-black/60 blur-glass text-neutral-300 text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full border border-neutral-800">
+                Модель S
+              </span>
+            </div>
+            <div class="p-8">
+              <h3 class="text-2xl font-light text-white tracking-tight">Krasnoyarsk &middot; Compact</h3>
+              <p class="text-neutral-500 text-xs mt-1">Оптимальный баланс эргономики и теплоэффективности.</p>
+              
+              <div class="mt-8 space-y-3">
+                <div class="flex justify-between border-b border-neutral-800/40 pb-2 text-xs">
+                  <span class="text-neutral-500">Габариты:</span> <span class="font-medium text-white">4.5 × 6.0 м</span>
+                </div>
+                <div class="flex justify-between border-b border-neutral-800/40 pb-2 text-xs">
+                  <span class="text-neutral-500">Внутренняя площадь:</span> <span class="font-medium text-white">27 м²</span>
+                </div>
+                <div class="flex justify-between border-b border-neutral-800/40 pb-2 text-xs">
+                  <span class="text-neutral-500">Время прогрева зимой:</span> <span class="font-medium text-white">до 50 мин.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="p-8 pt-0">
+            <div class="flex items-center justify-between mb-6">
+              <span class="text-[10px] text-neutral-500 uppercase tracking-widest block">Ориентировочно под ключ</span>
+              <span class="text-lg font-semibold text-white">от 1 250 000 ₽</span>
+            </div>
+            <button onclick="openModal('order-modal', 'Model S')" class="w-full bg-white hover:bg-neutral-200 text-premium-black py-4 rounded-full text-xs font-bold uppercase tracking-widest transition-apple">
+              Конфигурировать модель
+            </button>
+          </div>
+        </div>
+
+        <!-- Project 2: Model M -->
+        <div class="group bg-neutral-900/40 border border-neutral-800/60 rounded-3xl overflow-hidden flex flex-col justify-between transition-apple hover:border-neutral-700/80 hover:bg-neutral-900">
+          <div>
+            <div class="aspect-[4/3] overflow-hidden bg-neutral-950 relative">
+              <img src="https://images.unsplash.com/photo-1519690889869-e715181231f7?auto=format&fit=crop&w=800&q=80" alt="Интерьер бани Модель M" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+              <span class="absolute top-6 left-6 bg-premium-black/60 blur-glass text-neutral-300 text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full border border-neutral-800">
+                Модель M
+              </span>
+            </div>
+            <div class="p-8">
+              <h3 class="text-2xl font-light text-white tracking-tight">Taiga &middot; Executive</h3>
+              <p class="text-neutral-500 text-xs mt-1">Комната отдыха с витражным остеклением и панорамным видом.</p>
+              
+              <div class="mt-8 space-y-3">
+                <div class="flex justify-between border-b border-neutral-800/40 pb-2 text-xs">
+                  <span class="text-neutral-500">Габариты:</span> <span class="font-medium text-white">6.0 × 6.0 м</span>
+                </div>
+                <div class="flex justify-between border-b border-neutral-800/40 pb-2 text-xs">
+                  <span class="text-neutral-500">Внутренняя площадь:</span> <span class="font-medium text-white">36 м² + Терраса 12 м²</span>
+                </div>
+                <div class="flex justify-between border-b border-neutral-800/40 pb-2 text-xs">
+                  <span class="text-neutral-500">Материал стен:</span> <span class="font-medium text-white">Профилированный кедр 190 мм</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="p-8 pt-0">
+            <div class="flex items-center justify-between mb-6">
+              <span class="text-[10px] text-neutral-500 uppercase tracking-widest block">Ориентировочно под ключ</span>
+              <span class="text-lg font-semibold text-white">от 1 680 000 ₽</span>
+            </div>
+            <button onclick="openModal('order-modal', 'Model M')" class="w-full bg-white hover:bg-neutral-200 text-premium-black py-4 rounded-full text-xs font-bold uppercase tracking-widest transition-apple">
+              Конфигурировать модель
+            </button>
+          </div>
+        </div>
+
+        <!-- Project 3: Model X -->
+        <div class="group bg-neutral-900/40 border border-neutral-800/60 rounded-3xl overflow-hidden flex flex-col justify-between transition-apple hover:border-neutral-700/80 hover:bg-neutral-900">
+          <div>
+            <div class="aspect-[4/3] overflow-hidden bg-neutral-950 relative">
+              <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80" alt="Баня Модель X" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+              <span class="absolute top-6 left-6 bg-premium-accent text-premium-black text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full border border-premium-accent">
+                Модель X
+              </span>
+            </div>
+            <div class="p-8">
+              <h3 class="text-2xl font-light text-white tracking-tight">Siberia &middot; Flagship</h3>
+              <p class="text-neutral-500 text-xs mt-1">Флагманское архитектурное решение. Двухэтажная компоновка.</p>
+              
+              <div class="mt-8 space-y-3">
+                <div class="flex justify-between border-b border-neutral-800/40 pb-2 text-xs">
+                  <span class="text-neutral-500">Габариты:</span> <span class="font-medium text-white">7.5 × 8.5 м</span>
+                </div>
+                <div class="flex justify-between border-b border-neutral-800/40 pb-2 text-xs">
+                  <span class="text-neutral-500">Внутренняя площадь:</span> <span class="font-medium text-white">74 м²</span>
+                </div>
+                <div class="flex justify-between border-b border-neutral-800/40 pb-2 text-xs">
+                  <span class="text-neutral-500">Встроенные инженерные узлы:</span> <span class="font-medium text-white">Отопление, принудительная вентиляция</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="p-8 pt-0">
+            <div class="flex items-center justify-between mb-6">
+              <span class="text-[10px] text-neutral-500 uppercase tracking-widest block">Ориентировочно под ключ</span>
+              <span class="text-lg font-semibold text-white">от 2 450 000 ₽</span>
+            </div>
+            <button onclick="openModal('order-modal', 'Model X')" class="w-full bg-white hover:bg-neutral-200 text-premium-black py-4 rounded-full text-xs font-bold uppercase tracking-widest transition-apple">
+              Конфигурировать модель
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DETAILED SPECS (APPLE STYLE SPEC SHEET) ================= -->
+  <section id="details" class="py-24 sm:py-32 bg-neutral-900/20 border-y border-neutral-900/60">
+    <div class="max-w-4xl mx-auto px-6 sm:px-10">
+      <div class="text-center mb-16">
+        <span class="text-premium-accent text-[11px] font-bold tracking-widest uppercase block mb-3">Конструктивная точность</span>
+        <h2 class="text-3xl sm:text-4xl font-light text-white tracking-tight">До миллиметра. Спецификация</h2>
+        <p class="text-neutral-400 text-sm mt-4 font-light leading-relaxed max-w-xl mx-auto">
+          Каждая деталь выверяется с той же точностью, с которой создается тонкая высокотехнологичная электроника. Наша спецификация отражает внимание к мелочам.
+        </p>
+      </div>
+
+      <!-- Specs Table -->
+      <div class="border-t border-neutral-850">
+        <div class="py-6 border-b border-neutral-850 grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+          <span class="text-sm text-neutral-500 font-semibold tracking-wider uppercase">Оценка угловых соединений</span>
+          <span class="text-sm font-semibold text-white md:col-span-2">Лабиринтный замок «Теплый угол» &middot; зазор не более 1.5 мм для исключения продувания без конопатки.</span>
+        </div>
+        <div class="py-6 border-b border-neutral-850 grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+          <span class="text-sm text-neutral-500 font-semibold tracking-wider uppercase">Компенсация усадки</span>
+          <span class="text-sm font-semibold text-white md:col-span-2">Пружинные узлы «Сила» во всех верхних венцах &middot; принудительное стягивание бревен с усилием 120 кг на узел.</span>
+        </div>
+        <div class="py-6 border-b border-neutral-850 grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+          <span class="text-sm text-neutral-500 font-semibold tracking-wider uppercase">Влагозащитный барьер</span>
+          <span class="text-sm font-semibold text-white md:col-span-2">Подкладочная доска из мореной лиственницы &middot; полное отделение оклада бани от плоскости фундамента.</span>
+        </div>
+        <div class="py-6 border-b border-neutral-850 grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+          <span class="text-sm text-neutral-500 font-semibold tracking-wider uppercase">Конвекция воздуха</span>
+          <span class="text-sm font-semibold text-white md:col-span-2">Система «Басту» с принудительным притоком под печь &middot; полное обновление воздуха в парилке каждые 20 минут.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONFIGURATOR / QUIZ ================= -->
+  <section id="calculator" class="py-24 sm:py-32 bg-premium-black">
+    <div class="max-w-4xl mx-auto px-6">
+      <div class="bg-neutral-900/50 border border-neutral-800 rounded-3xl p-8 sm:p-12 relative overflow-hidden">
+        
+        <!-- Background light accent -->
+        <div class="absolute -top-40 -left-40 w-96 h-96 rounded-full bg-premium-accent opacity-5 blur-[120px] pointer-events-none"></div>
+
+        <div class="text-center mb-12 relative z-10">
+          <span class="text-premium-accent text-[11px] font-bold tracking-widest uppercase block mb-3">Интерактивный конфигуратор</span>
+          <h2 class="text-2xl sm:text-3xl font-light text-white tracking-tight">Создайте проект онлайн</h2>
+          <p class="text-neutral-400 text-xs mt-2 font-light">Выберите нужные характеристики для индивидуального расчета стоимости.</p>
+        </div>
+
+        <!-- Progress Indicator (Apple-style pill-steps) -->
+        <div class="flex justify-between space-x-2 mb-10 relative z-10">
+          <div id="quiz-progress-1" class="h-1 flex-1 bg-premium-accent rounded-full transition-apple"></div>
+          <div id="quiz-progress-2" class="h-1 flex-1 bg-neutral-800 rounded-full transition-apple"></div>
+          <div id="quiz-progress-3" class="h-1 flex-1 bg-neutral-800 rounded-full transition-apple"></div>
+          <div id="quiz-progress-4" class="h-1 flex-1 bg-neutral-800 rounded-full transition-apple"></div>
+        </div>
+
+        <!-- Quiz Form -->
+        <form id="quiz-form" onsubmit="handleQuizSubmit(event)" class="relative z-10">
+          
+          <!-- STEP 1: Material -->
+          <div id="quiz-step-1" class="quiz-step block">
+            <h3 class="text-base font-semibold text-white mb-6">Шаг 1 из 4: Базовый материал</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <label class="border border-neutral-800 rounded-2xl p-6 flex flex-col items-center justify-center cursor-pointer hover:border-neutral-700 transition-apple bg-neutral-950/45">
+                <input type="radio" name="material" value="Профилированный брус" checked class="sr-only">
+                <span class="text-xs font-semibold text-white tracking-wider uppercase text-center">Профилированный брус</span>
+                <span class="text-[10px] text-neutral-500 text-center mt-3 leading-relaxed font-light">Камерная сушка. Классический вид и быстрый монтаж.</span>
+              </label>
+              <label class="border border-neutral-800 rounded-2xl p-6 flex flex-col items-center justify-center cursor-pointer hover:border-neutral-700 transition-apple bg-neutral-950/45">
+                <input type="radio" name="material" value="Оцилиндрованное бревно" class="sr-only">
+                <span class="text-xs font-semibold text-white tracking-wider uppercase text-center">Оцилиндрованное бревно</span>
+                <span class="text-[10px] text-neutral-500 text-center mt-3 leading-relaxed font-light">Сибирский сруб ручной рубки. Традиционная монументальность.</span>
+              </label>
+              <label class="border border-neutral-800 rounded-2xl p-6 flex flex-col items-center justify-center cursor-pointer hover:border-neutral-700 transition-apple bg-neutral-950/45">
+                <input type="radio" name="material" value="Каркасная технология" class="sr-only">
+                <span class="text-xs font-semibold text-white tracking-wider uppercase text-center">Каркасный конструктив</span>
+                <span class="text-[10px] text-neutral-500 text-center mt-3 leading-relaxed font-light">Максимальное энергосбережение и рекордные сроки возведения.</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- STEP 2: Size -->
+          <div id="quiz-step-2" class="quiz-step hidden">
+            <h3 class="text-base font-semibold text-white mb-6">Шаг 2 из 4: Геометрическая концепция</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <label class="border border-neutral-800 rounded-2xl p-6 flex flex-col items-center justify-center cursor-pointer hover:border-neutral-700 transition-apple bg-neutral-950/45">
+                <input type="radio" name="size" value="Компактная (до 20 кв.м)" checked class="sr-only">
+                <span class="text-xs font-semibold text-white tracking-wider uppercase text-center">Compact (до 20 м²)</span>
+                <span class="text-[10px] text-neutral-500 text-center mt-3 leading-relaxed font-light">Размерные сетки: 3х5, 4х4, 4х5 м. Высокая эффективность.</span>
+              </label>
+              <label class="border border-neutral-800 rounded-2xl p-6 flex flex-col items-center justify-center cursor-pointer hover:border-neutral-700 transition-apple bg-neutral-950/45">
+                <input type="radio" name="size" value="Средняя (20-40 кв.м)" class="sr-only">
+                <span class="text-xs font-semibold text-white tracking-wider uppercase text-center">Executive (20–40 м²)</span>
+                <span class="text-[10px] text-neutral-500 text-center mt-3 leading-relaxed font-light">Сетки: 5х6, 6х6 м. Просторная парная, отдельная душевая.</span>
+              </label>
+              <label class="border border-neutral-800 rounded-2xl p-6 flex flex-col items-center justify-center cursor-pointer hover:border-neutral-700 transition-apple bg-neutral-950/45">
+                <input type="radio" name="size" value="Большая (более 40 кв.м)" class="sr-only">
+                <span class="text-xs font-semibold text-white tracking-wider uppercase text-center">Flagship (от 40 м²)</span>
+                <span class="text-[10px] text-neutral-500 text-center mt-3 leading-relaxed font-light">Возможность устройства второго гостевого этажа или купели.</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- STEP 3: Options -->
+          <div id="quiz-step-3" class="quiz-step hidden">
+            <h3 class="text-base font-semibold text-white mb-6">Шаг 3 из 4: Интегрированные опции</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <label class="border border-neutral-800 rounded-2xl p-6 flex flex-col items-center justify-center cursor-pointer hover:border-neutral-700 transition-apple bg-neutral-950/45">
+                <input type="checkbox" name="options" value="Крытая терраса" class="sr-only">
+                <span class="text-xs font-semibold text-white tracking-wider uppercase text-center">Терраса на палубе</span>
+                <span class="text-[10px] text-neutral-500 text-center mt-3 leading-relaxed font-light">Интегрированная терраса из лиственницы с защитным покрытием.</span>
+              </label>
+              <label class="border border-neutral-800 rounded-2xl p-6 flex flex-col items-center justify-center cursor-pointer hover:border-neutral-700 transition-apple bg-neutral-950/45">
+                <input type="checkbox" name="options" value="Панорамное окно" class="sr-only">
+                <span class="text-xs font-semibold text-white tracking-wider uppercase text-center">Панорамное окно</span>
+                <span class="text-[10px] text-neutral-500 text-center mt-3 leading-relaxed font-light">Закаленное стекло AGC с терморазрывом и энергосбережением.</span>
+              </label>
+              <label class="border border-neutral-800 rounded-2xl p-6 flex flex-col items-center justify-center cursor-pointer hover:border-neutral-700 transition-apple bg-neutral-950/45">
+                <input type="checkbox" name="options" value="Премиальная печь" class="sr-only">
+                <span class="text-xs font-semibold text-white tracking-wider uppercase text-center">Печь в каменной облицовке</span>
+                <span class="text-[10px] text-neutral-500 text-center mt-3 leading-relaxed font-light">Мягкий мелкодисперсный пар благодаря облицовке талькомагнезитом.</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- STEP 4: Contacts -->
+          <div id="quiz-step-4" class="quiz-step hidden">
+            <h3 class="text-base font-semibold text-white text-center mb-4">Смета успешно сформирована</h3>
+            <p class="text-neutral-400 text-xs text-center mb-8 max-w-md mx-auto leading-relaxed">
+              Инженеры компании произведут расчет по выбранным параметрам. Оставьте контактные данные для получения PDF-файла спецификации.
+            </p>
+            
+            <div class="max-w-xs mx-auto space-y-4">
+              <input type="text" id="quiz-name" required placeholder="Ваше имя" class="w-full bg-neutral-950 border border-neutral-800 rounded-full px-5 py-3.5 text-xs text-white focus:outline-none focus:border-premium-accent transition-apple text-center">
+              <input type="tel" id="quiz-phone" required placeholder="+7 (___) ___-__-__" class="w-full bg-neutral-950 border border-neutral-800 rounded-full px-5 py-3.5 text-xs text-white focus:outline-none focus:border-premium-accent transition-apple text-center">
+            </div>
+          </div>
+
+          <!-- Quiz Controls -->
+          <div class="mt-12 flex justify-between items-center border-t border-neutral-800/40 pt-6">
+            <button type="button" id="quiz-prev" class="hidden text-neutral-400 hover:text-white font-semibold text-xs py-2 px-4 transition-apple uppercase tracking-widest">
+              &larr; Назад
+            </button>
+            <div class="flex-grow"></div>
+            <button type="button" id="quiz-next" class="bg-white hover:bg-neutral-200 text-premium-black px-8 py-4 rounded-full text-xs font-bold uppercase tracking-widest transition-apple">
+              Продолжить &rarr;
+            </button>
+            <button type="submit" id="quiz-submit" class="hidden bg-premium-accent hover:bg-premium-accentDim text-white px-8 py-4 rounded-full text-xs font-bold uppercase tracking-widest transition-apple">
+              Отправить заявку
+            </button>
+          </div>
+        </form>
+
+        <!-- Quiz Success State -->
+        <div id="quiz-success" class="hidden text-center py-12 relative z-10 animate-fade-in">
+          <div class="w-16 h-16 bg-neutral-950 text-premium-accent rounded-full border border-neutral-800 flex items-center justify-center mx-auto mb-6">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+          </div>
+          <h3 class="text-xl font-light text-white">Инженерный расчет подготовлен</h3>
+          <p class="text-neutral-400 text-xs mt-3 max-w-sm mx-auto leading-relaxed">
+            Спецификация направлена нашему инженеру-технологу. Мы свяжемся с вами в течение получаса для согласования деталей.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="bg-premium-black text-neutral-400 pt-20 pb-10 border-t border-neutral-900/60">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+        
+        <!-- Logo & Policy -->
+        <div>
+          <span class="text-white text-sm font-semibold tracking-widest uppercase block mb-6">ТОПОР И МОЛОТ</span>
+          <p class="text-xs leading-relaxed text-neutral-500 font-light">
+            Проектирование и постройка современных деревянных объектов любой сложности в Красноярске с соблюдением требований ГОСТ и СНиП.
+          </p>
+        </div>
+
+        <!-- Links -->
+        <div>
+          <span class="text-[10px] font-bold text-white uppercase tracking-widest block mb-6">Навигация</span>
+          <ul class="space-y-3 text-xs">
+            <li><a href="#about" class="hover:text-white transition-apple font-light">Сибирский лес</a></li>
+            <li><a href="#projects" class="hover:text-white transition-apple font-light">Модельный ряд</a></li>
+            <li><a href="#details" class="hover:text-white transition-apple font-light">Инженерные решения</a></li>
+            <li><a href="#calculator" class="hover:text-white transition-apple font-light">Конфигуратор</a></li>
+          </ul>
+        </div>
+
+        <!-- Contacts -->
+        <div>
+          <span class="text-[10px] font-bold text-white uppercase tracking-widest block mb-6">Контакты</span>
+          <ul class="space-y-4 text-xs font-light">
+            <li>
+              <span class="block text-neutral-600 uppercase text-[9px] tracking-wider mb-1">Офис</span>
+              <span class="text-neutral-300">г. Красноярск, ул. Взлётная, д. 26г, офис 305</span>
+            </li>
+            <li>
+              <span class="block text-neutral-600 uppercase text-[9px] tracking-wider mb-1">Связь</span>
+              <a href="tel:+73912000000" class="text-white font-medium hover:text-premium-accent block transition-apple">+7 (391) 200-00-00</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Map / GPS Coordinates -->
+        <div>
+          <span class="text-[10px] font-bold text-white uppercase tracking-widest block mb-6">Локация производства</span>
+          <div class="border border-neutral-850 bg-neutral-950 rounded-2xl p-5 flex flex-col justify-between h-28 relative overflow-hidden">
+            <span class="text-[10px] text-neutral-400 font-semibold uppercase tracking-wider block">Красноярский край</span>
+            <span class="text-[9px] text-neutral-600 font-mono tracking-widest uppercase mt-4 block z-10">56°01'38.4"N 92°52'11.1"E</span>
+            <!-- Decorative wood background texture -->
+            <div class="absolute inset-0 opacity-5 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?auto=format&fit=crop&w=300&q=80')"></div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="border-t border-neutral-900 pt-8 flex flex-col sm:flex-row justify-between items-center text-[10px] text-neutral-600 font-light">
+        <p>&copy; 2025 «Топор и молот». Разработано с уважением к традициям и технологиям. Все права защищены.</p>
+        <p class="mt-2 sm:mt-0">Не является публичной офертой.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= MODALS ================= -->
+  
+  <!-- Callback Modal -->
+  <div id="callback-modal" class="fixed inset-0 z-50 overflow-y-auto hidden" role="dialog" aria-modal="true">
+    <div class="flex items-center justify-center min-h-screen p-4 text-center">
+      <div onclick="closeModal('callback-modal')" class="fixed inset-0 bg-neutral-950 bg-opacity-90 blur-glass transition-opacity"></div>
+      
+      <div class="inline-block bg-neutral-900 border border-neutral-800 rounded-3xl p-8 text-left overflow-hidden shadow-2xl transform transition-all sm:max-w-md w-full relative z-10">
+        <div class="absolute top-6 right-6">
+          <button onclick="closeModal('callback-modal')" class="text-neutral-500 hover:text-white transition-apple">
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12" /></svg>
+          </button>
+        </div>
+        <div>
+          <h3 class="text-lg font-light text-white">Консультация с инженером</h3>
+          <p class="text-xs text-neutral-400 mt-2 font-light leading-relaxed">Оставьте ваши контакты. Наш ведущий специалист-технолог перезвонит вам для предварительной консультации.</p>
+          
+          <form onsubmit="handleModalSubmit(event, 'callback-modal')" class="mt-6 space-y-4">
+            <input type="text" required placeholder="Ваше имя" class="w-full bg-neutral-950 border border-neutral-800 rounded-full px-5 py-3 text-xs text-white focus:outline-none focus:border-premium-accent transition-apple text-center">
+            <input type="tel" required placeholder="+7 (___) ___-__-__" class="w-full bg-neutral-950 border border-neutral-800 rounded-full px-5 py-3 text-xs text-white focus:outline-none focus:border-premium-accent transition-apple text-center">
+            <button type="submit" class="w-full bg-white hover:bg-neutral-200 text-premium-black py-3.5 rounded-full text-xs font-bold uppercase tracking-widest transition-apple mt-2 shadow-lg">
+              Заказать звонок
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Modal -->
+  <div id="order-modal" class="fixed inset-0 z-50 overflow-y-auto hidden" role="dialog" aria-modal="true">
+    <div class="flex items-center justify-center min-h-screen p-4 text-center">
+      <div onclick="closeModal('order-modal')" class="fixed inset-0 bg-neutral-950 bg-opacity-90 blur-glass transition-opacity"></div>
+      
+      <div class="inline-block bg-neutral-900 border border-neutral-800 rounded-3xl p-8 text-left overflow-hidden shadow-2xl transform transition-all sm:max-w-md w-full relative z-10">
+        <div class="absolute top-6 right-6">
+          <button onclick="closeModal('order-modal')" class="text-neutral-500 hover:text-white transition-apple">
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12" /></svg>
+          </button>
+        </div>
+        <div>
+          <h3 class="text-lg font-light text-white">Индивидуальный конфигуратор <span id="project-name-placeholder" class="text-premium-accent font-semibold"></span></h3>
+          <p class="text-xs text-neutral-400 mt-2 font-light leading-relaxed">Мы зафиксируем за вами условия этого проекта и свяжемся для обсуждения сметы.</p>
+          
+          <form onsubmit="handleModalSubmit(event, 'order-modal')" class="mt-6 space-y-4">
+            <input type="hidden" id="selected-project-input" name="project_name">
+            <input type="text" required placeholder="Ваше имя" class="w-full bg-neutral-950 border border-neutral-800 rounded-full px-5 py-3 text-xs text-white focus:outline-none focus:border-premium-accent transition-apple text-center">
+            <input type="tel" required placeholder="+7 (___) ___-__-__" class="w-full bg-neutral-950 border border-neutral-800 rounded-full px-5 py-3 text-xs text-white focus:outline-none focus:border-premium-accent transition-apple text-center">
+            <button type="submit" class="w-full bg-white hover:bg-neutral-200 text-premium-black py-3.5 rounded-full text-xs font-bold uppercase tracking-widest transition-apple mt-2 shadow-lg">
+              Конфигурировать спецификацию
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ================= JS LOGIC ================= -->
+  <script>
+    // --- 1. Mobile Menu Logic ---
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIconOpen = document.getElementById('menu-icon-open');
+    const menuIconClose = document.getElementById('menu-icon-close');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      if (isHidden) {
+        mobileMenu.classList.remove('hidden');
+        menuIconOpen.classList.add('hidden');
+        menuIconClose.classList.remove('hidden');
+      } else {
+        mobileMenu.classList.add('hidden');
+        menuIconOpen.classList.remove('hidden');
+        menuIconClose.classList.add('hidden');
+      }
+    });
+
+    // Close menu on nav click
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuIconOpen.classList.remove('hidden');
+        menuIconClose.classList.add('hidden');
+      });
+    });
+
+    // --- 2. Interactive Modals ---
+    function openModal(modalId, projectName = '') {
+      const modal = document.getElementById(modalId);
+      if (modal) {
+        modal.classList.remove('hidden');
+        document.body.classList.add('overflow-hidden');
+        
+        if (modalId === 'order-modal' && projectName) {
+          document.getElementById('project-name-placeholder').innerText = `«${projectName}»`;
+          document.getElementById('selected-project-input').value = projectName;
+        }
+      }
+    }
+
+    function closeModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (modal) {
+        modal.classList.add('hidden');
+        document.body.classList.remove('overflow-hidden');
+      }
+    }
+
+    function handleModalSubmit(event, modalId) {
+      event.preventDefault();
+      alert('Заявка успешно отправлена! Наш инженер свяжется с вами.');
+      closeModal(modalId);
+      event.target.reset();
+    }
+
+    // --- 3. Premium Interactive Configurator (Quiz) ---
+    let currentStep = 1;
+    const totalSteps = 4;
+
+    const quizPrev = document.getElementById('quiz-prev');
+    const quizNext = document.getElementById('quiz-next');
+    const quizSubmit = document.getElementById('quiz-submit');
+    const quizForm = document.getElementById('quiz-form');
+    const quizSuccess = document.getElementById('quiz-success');
+
+    // Visual selection wrapper logic
+    const labels = document.querySelectorAll('#quiz-form label');
+    labels.forEach(label => {
+      const input = label.querySelector('input');
+      
+      input.addEventListener('change', () => {
+        if (input.type === 'radio') {
+          const siblings = label.parentNode.querySelectorAll('label');
+          siblings.forEach(sib => {
+            sib.classList.remove('border-premium-accent', 'bg-neutral-900');
+            sib.classList.add('border-neutral-800', 'bg-neutral-950/45');
+          });
+        }
+        
+        if (input.checked) {
+          label.classList.remove('border-neutral-800', 'bg-neutral-950/45');
+          label.classList.add('border-premium-accent', 'bg-neutral-900');
+        } else {
+          label.classList.remove('border-premium-accent', 'bg-neutral-900');
+          label.classList.add('border-neutral-800', 'bg-neutral-950/45');
+        }
+      });
+    });
+
+    quizNext.addEventListener('click', () => {
+      if (currentStep < totalSteps) {
+        document.getElementById(`quiz-step-${currentStep}`).classList.add('hidden');
+        currentStep++;
+        document.getElementById(`quiz-step-${currentStep}`).classList.remove('hidden');
+        updateQuizUI();
+      }
+    });
+
+    quizPrev.addEventListener('click', () => {
+      if (currentStep > 1) {
+        document.getElementById(`quiz-step-${currentStep}`).classList.add('hidden');
+        currentStep--;
+        document.getElementById(`quiz-step-${currentStep}`).classList.remove('hidden');
+        updateQuizUI();
+      }
+    });
+
+    function updateQuizUI() {
+      // Step Pills indicator updating
+      for (let i = 1; i <= totalSteps; i++) {
+        const pill = document.getElementById(`quiz-progress-${i}`);
+        if (i <= currentStep) {
+          pill.classList.remove('bg-neutral-800');
+          pill.classList.add('bg-premium-accent');
+        } else {
+          pill.classList.remove('bg-premium-accent');
+          pill.classList.add('bg-neutral-800');
+        }
+      }
+
+      // Hide / Show controls
+      if (currentStep === 1) {
+        quizPrev.classList.add('hidden');
+      } else {
+        quizPrev.classList.remove('hidden');
+      }
+
+      if (currentStep === totalSteps) {
+        quizNext.classList.add('hidden');
+        quizSubmit.classList.remove('hidden');
+      } else {
+        quizNext.classList.remove('hidden');
+        quizSubmit.classList.add('hidden');
+      }
+    }
+
+    function handleQuizSubmit(event) {
+      event.preventDefault();
+      quizForm.classList.add('hidden');
+      quizPrev.classList.add('hidden');
+      quizSubmit.classList.add('hidden');
+      quizSuccess.classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
